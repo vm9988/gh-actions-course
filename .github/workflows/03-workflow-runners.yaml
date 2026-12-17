@@ -16,7 +16,7 @@ jobs:
       - name: Show the Operating system
         shell: bash
         run: |
-          echo "The job is running on Ubuntu runnner."
+          echo "The job is running on Windows runnner."
           echo "The Runner operating system is $RUNNER_OS"  
     
            
