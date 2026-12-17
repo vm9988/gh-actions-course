@@ -1,1 +1,1 @@
-this repository contains GitHub Action training labs
+this repository contains GitHub Action training labsls
