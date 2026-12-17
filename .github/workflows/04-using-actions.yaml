@@ -23,7 +23,7 @@ jobs:
             - name: Install Dependencies
               run: |
                 pwd
-                cd ./04-using-actions/react-app
+                cd 04-using-actions/react-app
                 pwd
                 npm ci 
 
