@@ -21,8 +21,10 @@ jobs:
             - name: Print Current Directory
               run: pwd
             - name: Install Dependencies
-              run: npm ci
-              working-directory: ./04-using-actions/react-app
- 
+              run: |
+                pwd
+                cd ./04-using-actions/react-app
+                pwd
+                npm ci 
 
             
