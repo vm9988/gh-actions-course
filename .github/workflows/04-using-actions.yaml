@@ -25,6 +25,7 @@ jobs:
                 pwd
                 cd 04-using-actions/react-app
                 pwd
+                ls -al
                 npm ci 
 
             
