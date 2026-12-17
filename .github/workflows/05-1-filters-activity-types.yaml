@@ -1,0 +1,14 @@
+name: 05 - 1 - Filters and Activity Types
+
+on:
+    pull_request:
+        types: [opened, synchronize]
+        branches:
+            - main
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Echo Message
+              run: echo "Running whenever Pull request opened or synchronized against main"
