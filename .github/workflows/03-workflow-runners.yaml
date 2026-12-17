@@ -11,7 +11,7 @@ jobs:
           echo "The job is running on Ubuntu runnner."
           echo "The Runner operating system is $RUNNER_OS"  
   windows-echo:
-    run-on: windows-latest
+    runs-on: windows-latest
     steps:
       - name: Show the Operating system
         run: |
