@@ -1,11 +1,11 @@
 name: 08 - Variables
 
 on:
-    push:
     workflow_dispatch:
 env:
     WORKFLOW_VAR: "I am a Workflow environment Variable"
     OVERWRITTEN: "I am a Workflow Overwritten Variable"
+    
 
 jobs:
     echo:
@@ -28,5 +28,29 @@ jobs:
                     OVERWRITTEN: "I am a Step Overwritten Variable"
               run: |
                 echo "Overwritten env var: ${{env.OVERWRITTEN}}"
-
+    echo2:
+        runs-on: ubuntu-latest
+        steps:
+            - name: print varialbles
+              run: |
+                  echo "Org Var: ${{vars.ORG_VAR}}"
+                  echo "Org Overwrittenvar: ${{vars.OVERWRITTEN_VAR}}"
+                  echo "Repo var: ${{vars.REPOSITORY_VAR}}"
+    echo-prod:
+        runs-on: ubuntu-latest
+        environment: prod
+        steps:
+            - name: Print Variables
+              run: |
+                  echo "Org Var: ${{vars.ORG_VAR}}"
+                  echo "Org Overwrittenvar: ${{vars.OVERWRITTEN_VAR}}"
+                  echo "Repo var: ${{vars.REPOSITORY_VAR}}"
+                  echo "Environemnt var: ${{vars.TARGET_VAR}}"
+    echo-undefined:
+        runs-on: ubuntu-latest
+        steps:
+            - name: print undefined varialbles
+              run: |
+                  echo "Org Var: ${{vars.UNDEFINED_VAR || 'default value'}}"
+     
         
