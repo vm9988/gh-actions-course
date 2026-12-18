@@ -1,0 +1,30 @@
+name: 07 - Expressions
+
+on:
+    push:
+    workflow_dispatch:
+        inputs:
+            debug:
+                type: boolean   
+                default: false
+
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: '[debug] Print start-up'
+              if: ${{ inputs.debug }}
+              run: |
+                echo "Debug mode is enabled"
+                echo "Triggered by: ${{ github.event_name }}"
+                echo "Branch: ${{ github.ref_name }}"
+                echo "Commit SHA: ${{ github.sha }}"
+                echo "Runner OS: ${{ runner.os }}"
+            - name: '[debug] Print when triggered by main'
+              if: ${{ inputs.debug && github.ref == 'refs/heads/main' }}  
+              run: echo "This workflow was triggered by  main branch"
+            - name: Greeings
+              run: echo "Hello, world!"
+              
+
