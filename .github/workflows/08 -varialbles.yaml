@@ -1,0 +1,32 @@
+name: 08 - Variables
+
+on:
+    push:
+    workflow_dispatch:
+env:
+    WORKFLOW_VAR: "I am a Workflow environment Variable"
+    OVERWRITTEN: "I am a Workflow Overwritten Variable"
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        env: 
+            JOB_VAR: "I am a Job environment Variable"
+            OVERWRITTEN: "I am a Job Overwritten Variable"
+        steps:
+            - name: Print Env Variables
+              env:
+                STEP_VAR: "I am a Step environment  Varialble"
+                step_var2: "I am another Step env varilable."
+              run: |
+                echo "Step env var: ${{env.STEP_VAR}}"
+                echo "Step env var 2: $step_var2"
+                echo "Job env var: ${{env.JOB_VAR}}"
+                echo "Workflow env var: ${{env.WORKFLOW_VAR}}"
+            - name: Print Overwritten Variable
+              env:
+                    OVERWRITTEN: "I am a Step Overwritten Variable"
+              run: |
+                echo "Overwritten env var: ${{env.OVERWRITTEN}}"
+
+        
