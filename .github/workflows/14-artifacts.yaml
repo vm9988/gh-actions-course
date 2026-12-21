@@ -1,7 +1,7 @@
 name: 14 - Working with Artifacts
 
 on:
-    workflow_dipatch:
+    workflow_dispatch:
 
 jobs:
     test-build:
