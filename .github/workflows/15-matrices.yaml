@@ -8,7 +8,7 @@ jobs:
         name: ${{ matrix.os }} - Node ${{ matrix.node-version }}
         runs-on: ${{ matrix.os }}
         strategy:
-            fail-fast: false
+            fail-fast: true
             matrix:
                 node-version: [18.x, 20.x, 21.x]
                 os: [ubuntu-latest, windows-latest]
@@ -32,4 +32,4 @@ jobs:
                   sleep 10
             - name: Upload test results
               run: echo "Uploading test results for ${{ matrix.os }} with Node ${{ matrix.node-version }}"
-              
+
