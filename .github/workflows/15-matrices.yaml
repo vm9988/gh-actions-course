@@ -14,6 +14,7 @@ jobs:
         steps:
             - name: Setup Node
               uses: actions/setup-node@v4
-              with: ${{ matrix.node-version }}
+              with:
+                  node-version: ${{ matrix.node-version }}
             - name: Execute few tests
               run: echo "Running tests on ${{ matrix.os }} with Node ${{ matrix.node-version }}"
