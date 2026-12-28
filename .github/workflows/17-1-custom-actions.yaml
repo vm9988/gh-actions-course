@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ${{ env.working-directory }}
+        working-directory: 17-custom-actions/react-app
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node and NPM dependencies

@@ -1,0 +1,37 @@
+name: Cache Node and NPM dependencies
+description: This action allows to cache Node and NPM dependencies
+
+inputs:
+  node-version:
+    description: NodeJS version to install
+    required: true
+    default: 20.x
+  workding-dir: 
+    description: Working directory for NodeJS and NPM dependencies
+    required: true
+    default: .
+
+
+
+runs:
+  using: composite
+  steps:
+    - name: Setup NodeJS version ${{  }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+        cache-dependency-path: '**/package-lock.json'
+    - name: Cache Dependencies
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ inputs.workding-dir }}/node_modules
+        key: node-modules-${{ hashFiles('${{ inputs.working-dir }}/package-lock.json' }}
+    - name: Install Dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ${{ inputs.workding-dir }}
+      run: npm ci
+
+  
