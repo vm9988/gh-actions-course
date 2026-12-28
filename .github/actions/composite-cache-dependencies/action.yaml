@@ -6,7 +6,7 @@ inputs:
     description: NodeJS version to install
     required: true
     default: 20.x
-  workding-dir: 
+  working-dir: 
     description: Working directory for NodeJS and NPM dependencies
     required: true
     default: .
@@ -26,12 +26,12 @@ runs:
       id: cache
       uses: actions/cache@v4
       with:
-        path: ${{ inputs.workding-dir }}/node_modules
+        path: ${{ inputs.working-dir }}/node_modules
         key: node-modules-${{ hashFiles('${{ inputs.working-dir }}/package-lock.json') }}
     - name: Install Dependencies
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      working-directory: ${{ inputs.workding-dir }}
+      working-directory: ${{ inputs.working-dir }}
       run: npm ci
 
   
