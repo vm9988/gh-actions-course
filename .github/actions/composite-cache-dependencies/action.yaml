@@ -17,11 +17,11 @@ runs:
   using: composite
   steps:
     - name: Setup Nodejs version ${{ inputs.node-version }}
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
         node-version: ${{ inputs.node-version }}
         cache: npm
-        cache-dependency-path: '**/package-lock.json'
+        cache-dependency-path: ${{ inputs.working-dir }}/package-lock.json
     - name: Cache Dependencies
       id: cache
       uses: actions/cache@v4
