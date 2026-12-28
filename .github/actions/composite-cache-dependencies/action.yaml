@@ -16,7 +16,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Setup NodeJS version ${{  }}
+    - name: Setup Nodejs version ${{ inputs.node-version }}
       uses: actions/setup-node@v3
       with:
         node-version: ${{ inputs.node-version }}
@@ -27,7 +27,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: ${{ inputs.workding-dir }}/node_modules
-        key: node-modules-${{ hashFiles('${{ inputs.working-dir }}/package-lock.json' }}
+        key: node-modules-${{ hashFiles('${{ inputs.working-dir }}/package-lock.json') }}
     - name: Install Dependencies
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
