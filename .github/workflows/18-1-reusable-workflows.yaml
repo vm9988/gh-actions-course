@@ -9,7 +9,7 @@ on:
         outputs:
             build-status:
                 description: "Status of the build"
-                value: ${{ jobs.build.outputs.build-status }}
+                value: ${{ jobs.deploy.outputs.build-status }}
             url:
                 description: "URL of the deployed application"
                 value: ${{ jobs.deploy.outputs.url }}   
