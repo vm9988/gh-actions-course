@@ -1,0 +1,29 @@
+name: 18.2 - Reusable Workflows
+
+on:
+    workflow_call:
+        inputs:
+            target-directory:
+                type: string
+                required: true
+        outputs:
+            build-status:
+                description: "Status of the build"
+                value: ${{ jobs.deploy.outputs.build-status }}
+            url:
+                description: "URL of the deployed application"
+                value: ${{ jobs.deploy.outputs.url }}
+
+jobs:
+    deploy:
+        uses: ./.github/workflows/18-1-reusable-workflows.yaml
+        with:
+            target-directory: dummy-dir
+    print-outputs:
+        needs: deploy
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print outputs
+              run: |
+                echo "Build status: ${{ needs.deploy.outputs.build-status }}"
+                echo "URL: ${{ needs.deploy.outputs.url }}"
